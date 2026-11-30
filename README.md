@@ -8,7 +8,7 @@ Word Count Property keeps numeric word-count and reading-time fields in notes th
 
 <img src="https://raw.githubusercontent.com/theluckystrike/word-count-property/HEAD/docs/bases-columns.png" alt="A Bases table with chapter, word count and reading time columns for two notes" width="720">
 
-The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Pro costs $15 one time or $5 a month through GitHub Sponsors. Choose the [one-time $15 offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&metadata_source=word-count-property) or the [monthly offer](https://github.com/sponsors/theluckystrike?metadata_source=word-count-property).
+The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Pro costs $15 one time or $5 a month through GitHub Sponsors. Choose the [one-time $15 offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=word-count-property) or the [monthly offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&frequency=one-time&metadata_source=word-count-property).
 
 The numeric fields can be sorted, filtered, grouped and summarized by Bases. Use `note.wordCount` and `note.readingTimeMinutes` in a table.
 
@@ -106,7 +106,7 @@ The core features are free. Pro features need a GitHub Sponsors sponsorship of t
 
 [One payment turns on Pro in every NoteMods plugin](https://notemods.com/pro/).
 
-GitHub handles the payment. Sponsor at https://github.com/sponsors/theluckystrike?frequency=one-time&metadata_source=word-count-property. You need no account for the free features. Pro needs the GitHub account that sponsors.
+GitHub handles the payment. Sponsor at https://notemods.com/pro/go?p=word-count-property&s=readme. You need no account for the free features. Pro needs the GitHub account that sponsors.
 
 Until you select "Sign in with GitHub" in the settings, Word Count Property makes no network requests. Sign in uses the GitHub device flow. Word Count Property sends its public client ID and the scope `read:user` to `https://github.com/login/device/code` and shows you a code. While you enter the code at https://github.com/login/device, it asks `https://github.com/login/oauth/access_token` every few seconds to check the sign-in status. The scope permits profile reads only. GitHub needs this access to show the sponsorship tier. It grants no repository scope and no write access.
 

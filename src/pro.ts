@@ -1,8 +1,5 @@
-import type { SponsorsConfig, SponsorsManager } from './license/index';
+import { sponsorUrl, type SponsorsConfig, type SponsorsManager } from './license/index';
 import { showProNotice } from './license/github-obsidian';
-
-export const SPONSOR_MONTHLY_URL = 'https://github.com/sponsors/theluckystrike?metadata_source=word-count-property';
-export const SPONSOR_ONE_TIME_URL = 'https://github.com/sponsors/theluckystrike/sponsorships?tier_id=666162&metadata_source=word-count-property';
 
 export const SPONSORS: SponsorsConfig = {
 	clientId: 'Ov23lic5UPGPZqhBlBGg',
@@ -12,6 +9,9 @@ export const SPONSORS: SponsorsConfig = {
 	oneTimeMonths: 0,
 	scope: 'read:user',
 };
+
+export const SPONSOR_MONTHLY_URL = sponsorUrl({ ...SPONSORS, oneTimeUsd: 0, source: 'word-count-property' });
+export const SPONSOR_ONE_TIME_URL = sponsorUrl({ ...SPONSORS, source: 'word-count-property' });
 
 export const PRO_UI = {
 	proSummary: 'Pro adds a local reading preview with rendered-text and code display options.',

@@ -1,5 +1,5 @@
-import { PluginSettingTab, type SettingDefinitionItem } from 'obsidian';
-import { fillAccountSetting } from './license/github-obsidian';
+import { PluginSettingTab, type SettingDefinitionItem, type Setting } from 'obsidian';
+import { fillAccountSetting, proNoticeKind, renderProValueCard } from './license/github-obsidian';
 import type WordCountPropertyPlugin from './main';
 import { PRO_UI, SPONSOR_MONTHLY_URL, SPONSOR_ONE_TIME_URL } from './pro';
 import { helloSettingItems } from './hello/settings';
@@ -34,6 +34,7 @@ export class WordCountPropertySettingTab extends PluginSettingTab {
 
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		return [
+			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'word-count-property', surface: 'settings', detail: PRO_UI.proSummary }); } },
 			{
 				name: 'Get pro',
 				visible: () => !this.plugin.isPro(),
