@@ -96,9 +96,16 @@ No. The local Pro preview applies the included Markdown text rules. It does not 
 
 Novel Word Count displays file explorer statistics. Auto Properties can generate frontmatter, including word counts and reading time. Word Count Property focuses on per-note opt-in, CJK-aware counts and refusal to replace foreign values. Choose the workflow that fits your vault.
 
-### Why is a count not current?
+## NoteMods Pro
 
-Confirm that the marker is the YAML boolean `true` and that the note has valid frontmatter. Obsidian must read the updated frontmatter before the new properties appear in Bases.
+One sponsorship unlocks Pro in this plugin and across the full NoteMods collection. Lock in the $15 lifetime tier on [GitHub Sponsors](https://github.com/sponsors/theluckystrike) before December 31, when the lifetime price moves from $15 to $29.
+
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Core features with no account required |
+| NoteMods Pro | $5 monthly or $15 lifetime through Dec 31 ($29 after) | All Pro features in this plugin and every NoteMods plugin |
+
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
 ## Payment, account and network
 
