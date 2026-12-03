@@ -1,4 +1,4 @@
-import { sponsorUrl, type SponsorsConfig, type SponsorsManager } from './license/index';
+import { monthlySponsorUrl, sponsorUrl, type SponsorsConfig, type SponsorsManager } from './license/index';
 import { showProNotice } from './license/github-obsidian';
 
 export const SPONSORS: SponsorsConfig = {
@@ -10,7 +10,7 @@ export const SPONSORS: SponsorsConfig = {
 	scope: 'read:user',
 };
 
-export const SPONSOR_MONTHLY_URL = sponsorUrl({ ...SPONSORS, oneTimeUsd: 0, source: 'word-count-property' });
+export const SPONSOR_MONTHLY_URL = monthlySponsorUrl({ ...SPONSORS, source: 'word-count-property' });
 export const SPONSOR_ONE_TIME_URL = sponsorUrl({ ...SPONSORS, source: 'word-count-property' });
 
 export const PRO_UI = {

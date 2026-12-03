@@ -8,7 +8,7 @@ const sponsors = vi.hoisted(() => ({
 	init: vi.fn(), refresh: vi.fn(), isPro: vi.fn(() => false),
 	onChange: vi.fn((_cb: () => void) => () => undefined),
 }));
-vi.mock('../src/license/github-obsidian', () => ({ createGitHubSponsors: () => sponsors, fillAccountSetting: vi.fn() }));
+vi.mock('../src/license/github-obsidian', () => ({ createGitHubSponsors: () => sponsors, fillAccountSetting: vi.fn(), fillGetProSetting: vi.fn() }));
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); sponsors.isPro.mockReturnValue(false); });
 
 function makePlugin() {

@@ -8,7 +8,7 @@ Word Count Property keeps numeric word-count and reading-time fields in notes th
 
 <img src="https://raw.githubusercontent.com/theluckystrike/word-count-property/HEAD/docs/bases-columns.png" alt="A Bases table with chapter, word count and reading time columns for two notes" width="720">
 
-The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Pro costs $29 once or $9 a month through GitHub Sponsors. Choose the [one-time $29 offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property) or the [monthly offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property).
+The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Pro costs $29 once or $9 a month through GitHub Sponsors. Choose the [one-time $29 offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property) or the [monthly offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=word-count-property).
 
 The numeric fields can be sorted, filtered, grouped and summarized by Bases. Use `note.wordCount` and `note.readingTimeMinutes` in a table.
 

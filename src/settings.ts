@@ -1,7 +1,7 @@
 import { PluginSettingTab, type SettingDefinitionItem, type Setting } from 'obsidian';
-import { fillAccountSetting, proNoticeKind, renderProValueCard } from './license/github-obsidian';
+import { fillAccountSetting, fillGetProSetting, proNoticeKind, renderProValueCard } from './license/github-obsidian';
 import type WordCountPropertyPlugin from './main';
-import { PRO_UI, SPONSOR_MONTHLY_URL, SPONSOR_ONE_TIME_URL } from './pro';
+import { PRO_UI } from './pro';
 import { helloSettingItems } from './hello/settings';
 
 export interface WordCountPropertySettings {
@@ -37,20 +37,7 @@ export class WordCountPropertySettingTab extends PluginSettingTab {
 			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'word-count-property', surface: 'settings', detail: PRO_UI.proSummary }); } },
 			{
 				name: 'Get pro',
-				visible: () => !this.plugin.isPro(),
-				render: (setting) => {
-					const fragment = createFragment();
-					fragment.append(fragment.doc.createTextNode(`${PRO_UI.proSummary} ${PRO_UI.priceText} `));
-					const oneTime = createEl('a');
-					oneTime.href = SPONSOR_ONE_TIME_URL;
-					oneTime.textContent = '$15 one time';
-					fragment.append(oneTime, fragment.doc.createTextNode(' or '));
-					const monthly = createEl('a');
-					monthly.href = SPONSOR_MONTHLY_URL;
-					monthly.textContent = '$5 a month';
-					fragment.append(monthly);
-					setting.setDesc(fragment);
-				},
+				render: (setting) => this.plugin.pro ? fillGetProSetting(setting, this.plugin.pro, PRO_UI) : undefined,
 			},
 			{
 				name: 'GitHub account',
