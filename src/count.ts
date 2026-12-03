@@ -16,9 +16,12 @@ export function deriveStats(
 	wordsPerMinute = 200,
 	cjkCharsPerMinute = 500,
 ): WordCountStats {
+	const normalized = (typeof markdown === 'string' ? markdown : '')
+		.replace(/^\uFEFF/, '')
+		.replace(/\r\n?/g, '\n');
 	const text = mode === 'rendered'
-		? readableText(markdown, includeCodeBlocks)
-		: scanLines(markdown).filter((line) => !line.inFrontmatter).map((line) => line.text).join('\n');
+		? readableText(normalized, includeCodeBlocks)
+		: scanLines(normalized).filter((line) => !line.inFrontmatter).map((line) => line.text).join('\n');
 	const { words, cjkChars } = countWords(text);
 	const wpm = positive(wordsPerMinute, 200);
 	const cpm = positive(cjkCharsPerMinute, 500);

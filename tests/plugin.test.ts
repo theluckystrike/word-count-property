@@ -215,4 +215,17 @@ describe('refresh lifecycle', () => {
 		await vi.advanceTimersByTimeAsync(10000);
 		expect(write).not.toHaveBeenCalled();
 	});
+
+	it('cancels pending refresh timers when a tracked note is deleted or renamed', async () => {
+		vi.useFakeTimers();
+		const { app, plugin, file } = await loaded();
+		await app.vault.append(file, ' three');
+		const write = vi.spyOn(app.fileManager, 'processFrontMatter');
+		app.metadataCache.trigger('changed', file);
+		app.vault.trigger('delete', file);
+		await vi.advanceTimersByTimeAsync(6000);
+		expect(write).not.toHaveBeenCalled();
+		plugin.onunload();
+		expect(plugin.pro).toBeNull();
+	});
 });

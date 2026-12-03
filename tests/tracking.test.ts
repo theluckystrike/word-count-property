@@ -116,4 +116,17 @@ describe('ownership across devices and manual edits', () => {
 		expect(writeStats(fm, deriveStats('one two three'))).toBe(false);
 		expect(fm).toEqual({});
 	});
+
+	it('treats NaN and non-finite numeric values as conflicts and rejects non-finite writes', () => {
+		const fm: Record<string, unknown> = {
+			[TRACKING_KEY]: true,
+			[WORD_COUNT_KEY]: Number.NaN,
+			[READING_TIME_KEY]: 1,
+			[OWNERSHIP_KEY]: 'source-v1:NaN:1',
+		};
+		expect(hasConflict(fm)).toBe(true);
+		expect(writeStats(fm, deriveStats('one two'))).toBe(false);
+		const clean: Record<string, unknown> = { [TRACKING_KEY]: true };
+		expect(writeStats(clean, { wordCount: Number.NaN, readingTimeMinutes: 1, readingTimeSeconds: 1 })).toBe(false);
+	});
 });

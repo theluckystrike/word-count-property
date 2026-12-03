@@ -28,6 +28,8 @@ export function changeTracking(frontmatter: Record<string, unknown>, enabled: bo
 
 /** Writes computed numeric values only to a note that opted in. */
 export function writeStats(frontmatter: Record<string, unknown>, stats: WordCountStats): boolean {
+	if (!frontmatter || typeof frontmatter !== 'object') return false;
+	if (!Number.isFinite(stats.wordCount) || !Number.isFinite(stats.readingTimeMinutes)) return false;
 	if (frontmatter[TRACKING_KEY] !== true || hasConflict(frontmatter)) return false;
 	let changed = false;
 	if (frontmatter[WORD_COUNT_KEY] !== stats.wordCount) {
@@ -43,7 +45,8 @@ export function writeStats(frontmatter: Record<string, unknown>, stats: WordCoun
 }
 
 export function hasStats(frontmatter: Record<string, unknown> | undefined, stats: WordCountStats): boolean {
-	return frontmatter?.[TRACKING_KEY] === true
+	return Boolean(frontmatter && typeof frontmatter === 'object')
+		&& frontmatter?.[TRACKING_KEY] === true
 		&& !hasConflict(frontmatter)
 		&& frontmatter[WORD_COUNT_KEY] === stats.wordCount
 		&& frontmatter[READING_TIME_KEY] === stats.readingTimeMinutes;
@@ -60,8 +63,9 @@ function hasOwn(value: Record<string, unknown>, key: string): boolean {
 
 /** A copied opt-in marker is not proof that existing values belong to us. */
 export function hasConflict(frontmatter: Record<string, unknown>): boolean {
+	if (!frontmatter || typeof frontmatter !== 'object') return false;
 	if (!hasOwn(frontmatter, WORD_COUNT_KEY) && !hasOwn(frontmatter, READING_TIME_KEY)) return hasOwn(frontmatter, OWNERSHIP_KEY);
-	return typeof frontmatter[WORD_COUNT_KEY] !== 'number' || typeof frontmatter[READING_TIME_KEY] !== 'number'
+	return !Number.isFinite(frontmatter[WORD_COUNT_KEY]) || !Number.isFinite(frontmatter[READING_TIME_KEY])
 		|| frontmatter[OWNERSHIP_KEY] !== stamp(frontmatter[WORD_COUNT_KEY], frontmatter[READING_TIME_KEY]);
 }
 

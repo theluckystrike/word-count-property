@@ -67,4 +67,11 @@ describe('reading-time boundaries', () => {
 	it('keeps zero-length notes at zero minutes', () => {
 		expect(deriveStats('', 'source')).toEqual({ wordCount: 0, readingTimeMinutes: 0, readingTimeSeconds: 0 });
 	});
+
+	it('strips UTF-8 BOM before frontmatter and handles CR/CRLF line endings', () => {
+		expect(deriveStats('\uFEFF---\r\ntitle: Hidden\r\n---\r\nOne\rtwo\r\nthree', 'source').wordCount).toBe(3);
+		expect(deriveStats('\uFEFF---\r\ntitle: Hidden\r\n---\r\nOne **two**', 'rendered').wordCount).toBe(2);
+		expect(deriveStats(null as unknown as string, 'source')).toEqual({ wordCount: 0, readingTimeMinutes: 0, readingTimeSeconds: 0 });
+		expect(deriveStats('one two', 'source', false, Number.NaN, -5).readingTimeSeconds).toBe(1);
+	});
 });

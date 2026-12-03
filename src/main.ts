@@ -40,7 +40,7 @@ export default class WordCountPropertyPlugin extends Plugin {
 			name: 'Toggle word count tracking for the current note',
 			checkCallback: (checking) => {
 				const file = this.app.workspace.getActiveFile();
-				if (!file || file.extension !== 'md') return false;
+				if (!file || file.extension.toLowerCase() !== 'md') return false;
 				if (!checking) void this.toggleTracking(file);
 				return true;
 			},
@@ -72,6 +72,14 @@ export default class WordCountPropertyPlugin extends Plugin {
 		this.registerEvent(this.app.workspace.on('file-open', onFileChange));
 		this.registerEvent(this.app.workspace.on('active-leaf-change', onFileChange));
 		this.registerEvent(this.app.metadataCache.on('changed', (file) => this.scheduleRefresh(file)));
+		this.registerEvent(this.app.vault.on('delete', (file) => {
+			this.clearPathState(file.path);
+			if (this.activeFile?.path === file.path) this.activeFile = null;
+		}));
+		this.registerEvent(this.app.vault.on('rename', (file, oldPath) => {
+			this.clearPathState(oldPath);
+			if (file instanceof TFile && file.extension.toLowerCase() === 'md') this.scheduleRefresh(file);
+		}));
 		this.app.workspace.onLayoutReady(() => {
 			if (this.unloaded) return;
 			void this.refreshTrackedNotes();
@@ -83,6 +91,11 @@ export default class WordCountPropertyPlugin extends Plugin {
 	onunload(): void {
 		this.unloaded = true;
 		this.lastEdited.clear();
+		this.reportedErrors.clear();
+		this.refreshing.clear();
+		this.activeFile = null;
+		this.pro = null;
+		this.settingTab = null;
 		for (const timer of this.refreshTimers.values()) window.clearTimeout(timer);
 		this.refreshTimers.clear();
 		bindPro(null);
@@ -146,7 +159,7 @@ export default class WordCountPropertyPlugin extends Plugin {
 	}
 
 	private scheduleRefresh(file: TAbstractFile): void {
-		if (this.unloaded || !(file instanceof TFile) || file.extension !== 'md') return;
+		if (this.unloaded || !(file instanceof TFile) || file.extension.toLowerCase() !== 'md') return;
 		const cached = this.app.metadataCache.getFileCache(file)?.frontmatter;
 		if (!isTracked(cached)) return;
 		this.cancelPendingRefresh(file.path);
@@ -155,6 +168,12 @@ export default class WordCountPropertyPlugin extends Plugin {
 			void this.refreshTrackedFile(file);
 		}, REFRESH_DELAY_MS);
 		this.refreshTimers.set(file.path, timer);
+	}
+
+	private clearPathState(path: string): void {
+		this.cancelPendingRefresh(path);
+		this.lastEdited.delete(path);
+		this.reportedErrors.delete(path);
 	}
 
 	private cancelPendingRefresh(path: string): void {
