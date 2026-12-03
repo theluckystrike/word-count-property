@@ -15,7 +15,7 @@ export const SPONSOR_ONE_TIME_URL = sponsorUrl({ ...SPONSORS, source: 'word-coun
 
 export const PRO_UI = {
 	proSummary: 'Pro adds a local reading preview with rendered-text and code display options.',
-	priceText: 'Pro costs $15 one time or $5 a month.',
+	priceText: 'Pro costs $29 once or $9 a month.',
 };
 
 let manager: SponsorsManager | null = null;

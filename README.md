@@ -8,7 +8,7 @@ Word Count Property keeps numeric word-count and reading-time fields in notes th
 
 <img src="https://raw.githubusercontent.com/theluckystrike/word-count-property/HEAD/docs/bases-columns.png" alt="A Bases table with chapter, word count and reading time columns for two notes" width="720">
 
-The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Pro costs $29 once or $9 a month through GitHub Sponsors. Choose the [one-time $15 offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property) or the [monthly offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property).
+The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Pro costs $29 once or $9 a month through GitHub Sponsors. Choose the [one-time $29 offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property) or the [monthly offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property).
 
 The numeric fields can be sorted, filtered, grouped and summarized by Bases. Use `note.wordCount` and `note.readingTimeMinutes` in a table.
 
@@ -108,7 +108,7 @@ One sponsorship activates Pro in this plugin and across every NoteMods plugin. A
 See the [NoteMods starter vault](https://notemods.com/starter-vault/) or [quick install guide](https://notemods.com/install-now/).
 ## Payment, account and network
 
-The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $5 a month or more, or $15 once. A total payment of $15 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
+The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $9 a month or more, or $29 once. A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
 
 [One payment turns on Pro in every NoteMods plugin](https://notemods.com/pro/).
 
