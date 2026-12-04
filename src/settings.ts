@@ -34,7 +34,23 @@ export class WordCountPropertySettingTab extends PluginSettingTab {
 
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		return [
-			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'word-count-property', surface: 'settings', detail: PRO_UI.proSummary }); } },
+			{
+				name: 'Pro catalog value',
+				visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch',
+				render: (setting: Setting) => {
+					setting.settingEl.empty();
+					renderProValueCard(setting.settingEl, {
+						pluginId: 'word-count-property',
+						surface: 'settings',
+						detail: PRO_UI.proSummary,
+						proFeatures: [
+							'Run the local reading preview command for instant word count and reading time estimates',
+							'Switch previews to rendered-text counting that skips frontmatter, links, comments, and Markdown syntax',
+							'Choose whether inline and fenced code blocks count toward your local reading preview',
+						],
+					});
+				},
+			},
 			{
 				name: 'Get pro',
 				render: (setting) => this.plugin.pro ? fillGetProSetting(setting, this.plugin.pro, PRO_UI) : undefined,
