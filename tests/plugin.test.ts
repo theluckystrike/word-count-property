@@ -228,4 +228,17 @@ describe('refresh lifecycle', () => {
 		plugin.onunload();
 		expect(plugin.pro).toBeNull();
 	});
+
+	it('writes initial counts immediately when tracking is toggled right after editing', async () => {
+		const { app, plugin } = makePlugin();
+		await plugin.onload();
+		const file = app.vault.getFileByPath('notes/a.md');
+		if (!file) throw new Error('test note missing');
+		app.workspace.trigger('editor-change', {} as never, { file } as never);
+		expect(await plugin.toggleTracking(file)).toBe('enabled');
+		const frontmatter = app.metadataCache.getFileCache(file)?.frontmatter;
+		expect(frontmatter?.wordCount).toBe(2);
+		expect(frontmatter?.readingTimeMinutes).toBe(1);
+		plugin.onunload();
+	});
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import vectors from './vectors/word-count-property.json';
-import { deriveStats, type CountMode } from '../src/count';
+import { deriveStats, formatReadingPreview, type CountMode } from '../src/count';
 
 describe('golden vectors (packages/spec/vectors/word-count-property.json)', () => {
 	for (const c of vectors.cases) {
@@ -73,5 +73,11 @@ describe('reading-time boundaries', () => {
 		expect(deriveStats('\uFEFF---\r\ntitle: Hidden\r\n---\r\nOne **two**', 'rendered').wordCount).toBe(2);
 		expect(deriveStats(null as unknown as string, 'source')).toEqual({ wordCount: 0, readingTimeMinutes: 0, readingTimeSeconds: 0 });
 		expect(deriveStats('one two', 'source', false, Number.NaN, -5).readingTimeSeconds).toBe(1);
+	});
+
+	it('formats local reading previews with singular/plural words and sub-minute durations', () => {
+		expect(formatReadingPreview({ wordCount: 0, readingTimeMinutes: 0, readingTimeSeconds: 0 })).toContain('0 words, 0 min read');
+		expect(formatReadingPreview({ wordCount: 1, readingTimeMinutes: 1, readingTimeSeconds: 1 })).toContain('1 word, <1 min read');
+		expect(formatReadingPreview({ wordCount: 400, readingTimeMinutes: 2, readingTimeSeconds: 120 })).toContain('400 words, 2 min read');
 	});
 });

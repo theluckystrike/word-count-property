@@ -1,7 +1,7 @@
 import { Notice, Plugin, TFile, type TAbstractFile } from 'obsidian';
 import { createGitHubSponsors } from './license/github-obsidian';
 import type { SponsorsManager } from './license/index';
-import { deriveStats } from './count';
+import { deriveStats, formatReadingPreview } from './count';
 import { DEFAULT_SETTINGS, WordCountPropertySettingTab, normalizeSettings, type WordCountPropertySettings } from './settings';
 import { bindPro, proNotice, SPONSORS } from './pro';
 import { changeTracking, hasConflict, hasStats, isTracked, writeStats, type TrackingChange } from './tracking';
@@ -51,7 +51,7 @@ export default class WordCountPropertyPlugin extends Plugin {
 			editorCallback: (editor) => {
 				if (!this.isPro()) { proNotice('Local reading preview needs Pro. Stored properties are free.'); return; }
 				const stats = deriveStats(editor.getValue(), this.settings.countRenderedText ? 'rendered' : 'source', this.settings.includeCodeBlocks);
-				new Notice(`Local preview: ${stats.wordCount} words, ${stats.readingTimeMinutes} min read. Stored properties use source counting.`);
+				new Notice(formatReadingPreview(stats));
 			},
 		});
 		this.activeFile = this.app.workspace.getActiveFile();
@@ -149,6 +149,7 @@ export default class WordCountPropertyPlugin extends Plugin {
 			return change;
 		}
 		if (change === 'enabled' || change === 'already-enabled') {
+			this.lastEdited.delete(file.path);
 			await this.refreshTrackedFile(file, false);
 			if (this.unloaded) return 'error';
 			new Notice(`Word count tracking is on for ${file.basename}.`);

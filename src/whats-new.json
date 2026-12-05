@@ -1,10 +1,10 @@
 {
 	"id": "word-count-property",
 	"name": "Word Count Property",
-	"version": "1.2.8",
+	"version": "1.2.12",
 	"changes": [
-		"The Pro notice of Word Count Property now says that one payment turns on Pro in every NoteMods plugin.",
-		"The Word Count Property notice for a Pro feature now has a Sponsor on GitHub button."
+		"Toggling word count tracking on right after typing now writes initial properties immediately instead of waiting for the edit debounce.",
+		"The local reading preview notice now uses singular or plural word counts and shows under-a-minute estimates clearly."
 	],
 	"tip": "In a Bases table, add wordCount and readingTimeMinutes as columns to sort and sum your chapters.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Word Count Property is one of over 100 small plugins that I make. Thank you for using it with your writing.",

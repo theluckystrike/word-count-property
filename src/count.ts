@@ -37,3 +37,14 @@ export function deriveStats(
 function positive(value: number, fallback: number): number {
 	return Number.isFinite(value) && value > 0 ? value : fallback;
 }
+
+/** Formats a local reading preview summary with singular/plural word count and sub-minute clarity. */
+export function formatReadingPreview(stats: WordCountStats): string {
+	const words = stats.wordCount === 1 ? '1 word' : `${stats.wordCount} words`;
+	const time = stats.wordCount === 0
+		? '0 min read'
+		: stats.readingTimeSeconds < 60
+			? '<1 min read'
+			: `${stats.readingTimeMinutes} min read`;
+	return `Local preview: ${words}, ${time}. Stored properties use source counting.`;
+}
