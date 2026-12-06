@@ -2,13 +2,20 @@
 
 Word Count Property keeps numeric word-count and reading-time fields in notes that you choose. Bases can sort, sum, group and filter these values as part of a writing view.
 
+## 30-second quickstart
+
+1. Install and enable Word Count Property under Obsidian Settings and Community plugins.
+2. Open any Markdown note you want to track.
+3. Open the command palette and run "Toggle word count tracking for the current note".
+4. Open the note properties or a Bases table to sort, filter, and sum `wordCount` and `readingTimeMinutes`.
+
 ## Features
 
 ### Numeric columns for Bases
 
 <img src="https://raw.githubusercontent.com/theluckystrike/word-count-property/HEAD/docs/bases-columns.png" alt="A Bases table with chapter, word count and reading time columns for two notes" width="720">
 
-The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Pro costs $29 once or $9 a month through GitHub Sponsors. Choose the [one-time $29 offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=word-count-property) or the [monthly offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=word-count-property).
+The free version adds the complete word count and reading-time job for each note that you opt in. Pro adds a local reading preview with rendered-text and code display options. Upgrade through GitHub Sponsors for [$29 lifetime (all 300+ NoteMods plugins)](https://github.com/sponsors/theluckystrike?frequency=one-time&sponsor=theluckystrike&tier_id=690565) or [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike?frequency=recurring&sponsor=theluckystrike&tier_id=690564).
 
 The numeric fields can be sorted, filtered, grouped and summarized by Bases. Use `note.wordCount` and `note.readingTimeMinutes` in a table.
 
@@ -98,14 +105,21 @@ Novel Word Count displays file explorer statistics. Auto Properties can generate
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. Sponsor [$29 once on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) for lifetime access (next tier $49, then $79) or [$9 a month on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring).
+One sponsorship activates Pro in this plugin and across all 300+ NoteMods plugins.
+
+- [$29 lifetime (all 300+ NoteMods plugins)](https://github.com/sponsors/theluckystrike?frequency=one-time&sponsor=theluckystrike&tier_id=690565)
+- [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike?frequency=recurring&sponsor=theluckystrike&tier_id=690564)
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once or $9 a month | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro | $29 lifetime or $9/mo monthly | All Pro features in this plugin and all 300+ NoteMods plugins |
 
 Explore the [NoteMods starter vault](https://notemods.com/starter-vault/), browse [free NoteMods tools](https://notemods.com/tools/), or use the [quick install guide](https://notemods.com/install-now/).
+
+## Custom team builds
+
+Need a tailored writing workflow or custom metrics for your vault? Visit [NoteMods Custom Builds](https://notemods.com/custom/) to sponsor development directly through GitHub Sponsors developer tiers, including a $199 feature addition, a $999 custom plugin build, or a $9,999 team suite.
 
 ## Payment, account and network
 
@@ -129,21 +143,16 @@ For help with the product factory and its releases, visit [NoteMods](https://not
 
 Word Count Property is released under the MIT License. The source code is available in this repository.
 
-## Thirty-second quickstart
-
-1. Open Obsidian Settings, select Community plugins, and enable Word Count Property.
-2. Open the Word Count Property settings tab to review default vault options.
-3. Run the main command from the Obsidian command palette to test it on any note.
-
 ## Free and Pro comparison
 
-| Feature | Free | NoteMods Pro ($29 once or $9 monthly) |
+| Feature | Free | NoteMods Pro ($29 lifetime or $9/mo monthly) |
 | --- | --- | --- |
 | Core plugin workflow | Included | Included |
-| Saved presets and Pro options | Limited | Included across all 278+ NoteMods plugins |
+| Saved presets and Pro options | Limited | Included across all 300+ NoteMods plugins |
 | Activation method | None needed | Instant GitHub sign-in with no license keys |
 | Obsidian Starter Vaults | [35 free Starter Vaults](https://notemods.com/starter-vault/) | [35 free Starter Vaults](https://notemods.com/starter-vault/) |
 
-- [Get lifetime Pro ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565)
+- [$29 lifetime (all 300+ NoteMods plugins)](https://github.com/sponsors/theluckystrike?frequency=one-time&sponsor=theluckystrike&tier_id=690565)
+- [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike?frequency=recurring&sponsor=theluckystrike&tier_id=690564)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)
