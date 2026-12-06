@@ -54,7 +54,7 @@ Word Count Property needs Obsidian 1.13.4 or newer. It updates frontmatter throu
 4. Open a Bases table and add `wordCount` and `readingTimeMinutes` from the note properties list.
 5. Sort, filter or summarize those numeric columns.
 
-The plugin refreshes tracked notes after edits and checks them again after startup. It waits at least five seconds after the last editor change before writing. Switching away from or closing the active note flushes its pending count. If the numeric result has not changed, it skips the frontmatter write.
+The plugin refreshes tracked notes after edits and checks them again after startup. It waits at least five seconds after the last editor change before writing. Switching away from or closing the active note flushes its pending count. If the numeric result has not changed, it skips the frontmatter write. You can also run “Refresh all tracked notes” from the command palette to recount every opted-in note on demand and view a summary of updated notes, skipped conflicts, total words, and total reading time.
 
 You can opt a note in by adding the marker yourself. Use a YAML boolean, not the text `true` in quotation marks:
 

@@ -8,6 +8,14 @@ export interface WordCountStats {
 	readingTimeSeconds: number;
 }
 
+export interface TrackedVaultSummary {
+	trackedCount: number;
+	updatedCount: number;
+	conflictCount: number;
+	totalWords: number;
+	totalMinutes: number;
+}
+
 /** Counts a note body and estimates its reading time with the same text rules. */
 export function deriveStats(
 	markdown: string,
@@ -47,4 +55,14 @@ export function formatReadingPreview(stats: WordCountStats): string {
 			? '<1 min read'
 			: `${stats.readingTimeMinutes} min read`;
 	return `Local preview: ${words}, ${time}. Stored properties use source counting.`;
+}
+
+/** Formats a vault-wide tracked notes refresh summary with singular/plural labels. */
+export function formatTrackedSummary(summary: TrackedVaultSummary): string {
+	if (summary.trackedCount === 0) return 'No tracked notes found in this vault.';
+	const noteWord = summary.trackedCount === 1 ? 'note' : 'notes';
+	const wordLabel = summary.totalWords === 1 ? '1 word' : `${summary.totalWords} words`;
+	const details = [`${summary.updatedCount} updated`];
+	if (summary.conflictCount > 0) details.push(`${summary.conflictCount} skipped due to conflict`);
+	return `Checked ${summary.trackedCount} tracked ${noteWord} (${details.join(', ')}): ${wordLabel}, ${summary.totalMinutes} min total.`;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import vectors from './vectors/word-count-property.json';
-import { deriveStats, formatReadingPreview, type CountMode } from '../src/count';
+import { deriveStats, formatReadingPreview, formatTrackedSummary, type CountMode } from '../src/count';
 
 describe('golden vectors (packages/spec/vectors/word-count-property.json)', () => {
 	for (const c of vectors.cases) {
@@ -79,5 +79,14 @@ describe('reading-time boundaries', () => {
 		expect(formatReadingPreview({ wordCount: 0, readingTimeMinutes: 0, readingTimeSeconds: 0 })).toContain('0 words, 0 min read');
 		expect(formatReadingPreview({ wordCount: 1, readingTimeMinutes: 1, readingTimeSeconds: 1 })).toContain('1 word, <1 min read');
 		expect(formatReadingPreview({ wordCount: 400, readingTimeMinutes: 2, readingTimeSeconds: 120 })).toContain('400 words, 2 min read');
+	});
+
+	it('formats vault tracked-note refresh summaries with singular/plural labels and conflict counts', () => {
+		expect(formatTrackedSummary({ trackedCount: 0, updatedCount: 0, conflictCount: 0, totalWords: 0, totalMinutes: 0 }))
+			.toBe('No tracked notes found in this vault.');
+		expect(formatTrackedSummary({ trackedCount: 1, updatedCount: 1, conflictCount: 0, totalWords: 1, totalMinutes: 1 }))
+			.toBe('Checked 1 tracked note (1 updated): 1 word, 1 min total.');
+		expect(formatTrackedSummary({ trackedCount: 3, updatedCount: 2, conflictCount: 1, totalWords: 450, totalMinutes: 3 }))
+			.toBe('Checked 3 tracked notes (2 updated, 1 skipped due to conflict): 450 words, 3 min total.');
 	});
 });

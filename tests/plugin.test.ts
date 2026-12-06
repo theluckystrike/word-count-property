@@ -277,4 +277,24 @@ describe('refresh lifecycle', () => {
 		if (codeRow && 'render' in codeRow && codeRow.render) codeRow.render(s2 as never, {} as never);
 		expect(s2.settingEl.querySelector('[aria-label="Include code blocks in local reading preview"]')).not.toBeNull();
 	});
+
+	it('refreshes all tracked notes on demand and returns vault totals without touching untracked or conflicted notes', async () => {
+		const app = App.createConfigured__({
+			files: {
+				'notes/one.md': '---\nwordCountTracked: true\n---\nAlpha beta gamma',
+				'notes/two.md': '---\nwordCountTracked: true\n---\nOne two three four',
+				'notes/conflict.md': '---\nwordCountTracked: true\nwordCount: 99\n---\nIgnored',
+				'notes/untracked.md': 'Should stay untouched',
+			},
+		});
+		const plugin = new WordCountPropertyPlugin(app as never, manifest as never);
+		await plugin.onload();
+		const first = await plugin.refreshAllTrackedNotes();
+		expect(first).toEqual({ trackedCount: 3, updatedCount: 2, conflictCount: 1, totalWords: 7, totalMinutes: 2 });
+		const second = await plugin.refreshAllTrackedNotes();
+		expect(second).toEqual({ trackedCount: 3, updatedCount: 0, conflictCount: 1, totalWords: 7, totalMinutes: 2 });
+		const untracked = app.vault.getFileByPath('notes/untracked.md');
+		expect(await app.vault.read(untracked!)).toBe('Should stay untouched');
+		plugin.onunload();
+	});
 });

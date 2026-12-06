@@ -1,7 +1,7 @@
 import { Notice, Plugin, TFile, type TAbstractFile } from 'obsidian';
 import { createGitHubSponsors } from './license/github-obsidian';
 import type { SponsorsManager } from './license/index';
-import { deriveStats, formatReadingPreview } from './count';
+import { deriveStats, formatReadingPreview, formatTrackedSummary, type TrackedVaultSummary } from './count';
 import { DEFAULT_SETTINGS, WordCountPropertySettingTab, normalizeSettings, type WordCountPropertySettings } from './settings';
 import { bindPro, proNotice, SPONSORS } from './pro';
 import { changeTracking, hasConflict, hasStats, isTracked, writeStats, type TrackingChange } from './tracking';
@@ -43,6 +43,15 @@ export default class WordCountPropertyPlugin extends Plugin {
 				if (!file || file.extension.toLowerCase() !== 'md') return false;
 				if (!checking) void this.toggleTracking(file);
 				return true;
+			},
+		});
+		this.addCommand({
+			id: 'refresh-tracked-notes',
+			name: 'Refresh all tracked notes',
+			callback: () => {
+				void this.refreshAllTrackedNotes().then((summary) => {
+					if (!this.unloaded) new Notice(formatTrackedSummary(summary));
+				});
 			},
 		});
 		this.addCommand({
@@ -184,6 +193,27 @@ export default class WordCountPropertyPlugin extends Plugin {
 		this.refreshTimers.delete(path);
 	}
 
+	async refreshAllTrackedNotes(): Promise<TrackedVaultSummary> {
+		const summary: TrackedVaultSummary = { trackedCount: 0, updatedCount: 0, conflictCount: 0, totalWords: 0, totalMinutes: 0 };
+		for (const file of this.app.vault.getMarkdownFiles()) {
+			if (this.unloaded) break;
+			if (!isTracked(this.app.metadataCache.getFileCache(file)?.frontmatter)) continue;
+			summary.trackedCount++;
+			const outcome = await this.refreshTrackedFile(file);
+			if (this.unloaded) break;
+			if (outcome === 'updated') summary.updatedCount++;
+			else if (outcome === 'conflict') summary.conflictCount++;
+			const fm = this.app.metadataCache.getFileCache(file)?.frontmatter;
+			if (fm && !hasConflict(fm)) {
+				const words: unknown = fm.wordCount;
+				const minutes: unknown = fm.readingTimeMinutes;
+				if (typeof words === 'number' && Number.isFinite(words)) summary.totalWords += words;
+				if (typeof minutes === 'number' && Number.isFinite(minutes)) summary.totalMinutes += minutes;
+			}
+		}
+		return summary;
+	}
+
 	private async refreshTrackedNotes(): Promise<void> {
 		for (const file of this.app.vault.getMarkdownFiles()) {
 			if (this.unloaded) return;
@@ -191,30 +221,33 @@ export default class WordCountPropertyPlugin extends Plugin {
 		}
 	}
 
-	private async refreshTrackedFile(file: TFile, checkCache = true): Promise<void> {
-		if (this.unloaded || this.refreshing.has(file.path)) return;
-		if (this.isEditing(file)) { this.scheduleRefresh(file); return; }
-		if (!this.app.vault.getAbstractFileByPath(file.path)) return;
-		if (checkCache && !isTracked(this.app.metadataCache.getFileCache(file)?.frontmatter)) return;
+	private async refreshTrackedFile(file: TFile, checkCache = true): Promise<'updated' | 'unchanged' | 'conflict' | 'skipped'> {
+		if (this.unloaded || this.refreshing.has(file.path)) return 'skipped';
+		if (this.isEditing(file)) { this.scheduleRefresh(file); return 'skipped'; }
+		if (!this.app.vault.getAbstractFileByPath(file.path)) return 'skipped';
+		if (checkCache && !isTracked(this.app.metadataCache.getFileCache(file)?.frontmatter)) return 'skipped';
 		this.refreshing.add(file.path);
 		try {
 			const text = await this.app.vault.read(file);
-			if (this.unloaded || this.isEditing(file) || !this.app.vault.getAbstractFileByPath(file.path)) return;
+			if (this.unloaded || this.isEditing(file) || !this.app.vault.getAbstractFileByPath(file.path)) return 'skipped';
 			const stats = deriveStats(typeof text === 'string' ? text : '', 'source');
 			const cachedFrontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter;
-			if (cachedFrontmatter && hasConflict(cachedFrontmatter)) { this.reportConflict(file); return; }
-			if (hasStats(cachedFrontmatter, stats)) return;
+			if (cachedFrontmatter && hasConflict(cachedFrontmatter)) { this.reportConflict(file); return 'conflict'; }
+			if (hasStats(cachedFrontmatter, stats)) return 'unchanged';
+			let outcome: 'updated' | 'unchanged' | 'conflict' = 'unchanged';
 			await this.app.fileManager.processFrontMatter(file, (frontmatter: Record<string, unknown>) => {
 				if (this.unloaded || this.isEditing(file)) return;
-				if (hasConflict(frontmatter)) { this.reportConflict(file); return; }
-				writeStats(frontmatter, stats);
+				if (hasConflict(frontmatter)) { this.reportConflict(file); outcome = 'conflict'; return; }
+				if (writeStats(frontmatter, stats)) outcome = 'updated';
 			});
 			if (!this.unloaded) this.reportedErrors.delete(file.path);
+			return outcome;
 		} catch {
 			if (!this.unloaded && this.app.vault.getAbstractFileByPath(file.path) && !this.reportedErrors.has(file.path)) {
 				this.reportedErrors.add(file.path);
 				new Notice(`Word Count Property could not update ${file.name}. Check the note's frontmatter YAML.`);
 			}
+			return 'skipped';
 		} finally {
 			this.refreshing.delete(file.path);
 		}
