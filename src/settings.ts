@@ -63,10 +63,13 @@ export class WordCountPropertySettingTab extends PluginSettingTab {
 				name: 'Preview rendered text',
 				desc: 'Pro: the Show local reading preview command skips display syntax. Stored properties always count source text.',
 				render: (setting) => {
-					setting.addToggle((toggle) => toggle
-						.setValue(this.plugin.settings.countRenderedText)
-						.setDisabled(!this.plugin.isPro())
-						.onChange((value) => void this.plugin.setRenderedText(value)));
+					setting.addToggle((toggle) => {
+						toggle.toggleEl.setAttr('aria-label', 'Preview rendered text');
+						toggle
+							.setValue(this.plugin.settings.countRenderedText)
+							.setDisabled(!this.plugin.isPro())
+							.onChange((value) => void this.plugin.setRenderedText(value));
+					});
 				},
 			},
 			{
@@ -74,10 +77,13 @@ export class WordCountPropertySettingTab extends PluginSettingTab {
 				desc: 'Pro: include inline and fenced code in the local rendered preview. This does not change stored properties.',
 				visible: () => this.plugin.isPro() && this.plugin.settings.countRenderedText,
 				render: (setting) => {
-					setting.addToggle((toggle) => toggle
-						.setValue(this.plugin.settings.includeCodeBlocks)
-						.setDisabled(!this.plugin.isPro())
-						.onChange((value) => void this.plugin.setCodeBlocks(value)));
+					setting.addToggle((toggle) => {
+						toggle.toggleEl.setAttr('aria-label', 'Include code blocks in local reading preview');
+						toggle
+							.setValue(this.plugin.settings.includeCodeBlocks)
+							.setDisabled(!this.plugin.isPro())
+							.onChange((value) => void this.plugin.setCodeBlocks(value));
+					});
 				},
 			},
 		];

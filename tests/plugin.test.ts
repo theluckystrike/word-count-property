@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { App } from 'obsidian-test-mocks/obsidian';
+import { App, Setting } from 'obsidian-test-mocks/obsidian';
 import WordCountPropertyPlugin from '../src/main';
-import { DEFAULT_SETTINGS, normalizeSettings } from '../src/settings';
+import { DEFAULT_SETTINGS, WordCountPropertySettingTab, normalizeSettings } from '../src/settings';
 import manifest from '../manifest.json';
 
 const sponsors = vi.hoisted(() => ({
@@ -240,5 +240,41 @@ describe('refresh lifecycle', () => {
 		expect(frontmatter?.wordCount).toBe(2);
 		expect(frontmatter?.readingTimeMinutes).toBe(1);
 		plugin.onunload();
+	});
+
+	it('skips refresh without error when a tracked file is deleted mid-read and rejects non-Markdown files', async () => {
+		const app = App.createConfigured__({ files: { 'notes/a.md': '---\nwordCountTracked: true\n---\nOne two', 'notes/raw.txt': 'plain' } });
+		const plugin = new WordCountPropertyPlugin(app as never, manifest as never);
+		await plugin.onload();
+		const txt = app.vault.getFileByPath('notes/raw.txt');
+		if (!txt) throw new Error('txt missing');
+		expect(await plugin.toggleTracking(txt)).toBe('error');
+
+		const md = app.vault.getFileByPath('notes/a.md');
+		if (!md) throw new Error('md missing');
+		vi.spyOn(app.vault, 'read').mockImplementation(async () => {
+			await app.vault.delete(md);
+			throw new Error('ENOENT');
+		});
+		const write = vi.spyOn(app.fileManager, 'processFrontMatter');
+		await (plugin as unknown as { refreshTrackedFile(f: typeof md): Promise<void> }).refreshTrackedFile(md);
+		expect(write).not.toHaveBeenCalled();
+		plugin.onunload();
+	});
+
+	it('adds accessible aria-label attributes to settings toggles', () => {
+		const { app, plugin } = makePlugin();
+		const tab = new WordCountPropertySettingTab(app as never, plugin);
+		const defs = tab.productSettingDefinitions();
+		const renderedRow = defs.find((d) => 'name' in d && d.name === 'Preview rendered text');
+		const codeRow = defs.find((d) => 'name' in d && d.name === 'Preview code');
+		expect(renderedRow).toBeDefined();
+		expect(codeRow).toBeDefined();
+		const s1 = new Setting(document.createElement('div'));
+		if (renderedRow && 'render' in renderedRow && renderedRow.render) renderedRow.render(s1 as never, {} as never);
+		expect(s1.settingEl.querySelector('[aria-label="Preview rendered text"]')).not.toBeNull();
+		const s2 = new Setting(document.createElement('div'));
+		if (codeRow && 'render' in codeRow && codeRow.render) codeRow.render(s2 as never, {} as never);
+		expect(s2.settingEl.querySelector('[aria-label="Include code blocks in local reading preview"]')).not.toBeNull();
 	});
 });

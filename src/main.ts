@@ -50,7 +50,8 @@ export default class WordCountPropertyPlugin extends Plugin {
 			name: 'Show local reading preview',
 			editorCallback: (editor) => {
 				if (!this.isPro()) { proNotice('Local reading preview needs Pro. Stored properties are free.'); return; }
-				const stats = deriveStats(editor.getValue(), this.settings.countRenderedText ? 'rendered' : 'source', this.settings.includeCodeBlocks);
+				const raw = typeof editor?.getValue === 'function' ? editor.getValue() : '';
+				const stats = deriveStats(typeof raw === 'string' ? raw : '', this.settings.countRenderedText ? 'rendered' : 'source', this.settings.includeCodeBlocks);
 				new Notice(formatReadingPreview(stats));
 			},
 		});
@@ -128,7 +129,7 @@ export default class WordCountPropertyPlugin extends Plugin {
 	}
 
 	async toggleTracking(file: TFile): Promise<TrackingChange | 'error'> {
-		if (this.unloaded) return 'error';
+		if (this.unloaded || !(file instanceof TFile) || file.extension.toLowerCase() !== 'md') return 'error';
 		const cached = this.app.metadataCache.getFileCache(file)?.frontmatter;
 		if (cached && !isTracked(cached) && hasConflict(cached)) { this.reportConflict(file); return 'conflict'; }
 		this.cancelPendingRefresh(file.path);
@@ -193,12 +194,13 @@ export default class WordCountPropertyPlugin extends Plugin {
 	private async refreshTrackedFile(file: TFile, checkCache = true): Promise<void> {
 		if (this.unloaded || this.refreshing.has(file.path)) return;
 		if (this.isEditing(file)) { this.scheduleRefresh(file); return; }
+		if (!this.app.vault.getAbstractFileByPath(file.path)) return;
 		if (checkCache && !isTracked(this.app.metadataCache.getFileCache(file)?.frontmatter)) return;
 		this.refreshing.add(file.path);
 		try {
 			const text = await this.app.vault.read(file);
-			if (this.unloaded || this.isEditing(file)) return;
-			const stats = deriveStats(text, 'source');
+			if (this.unloaded || this.isEditing(file) || !this.app.vault.getAbstractFileByPath(file.path)) return;
+			const stats = deriveStats(typeof text === 'string' ? text : '', 'source');
 			const cachedFrontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter;
 			if (cachedFrontmatter && hasConflict(cachedFrontmatter)) { this.reportConflict(file); return; }
 			if (hasStats(cachedFrontmatter, stats)) return;
@@ -209,7 +211,7 @@ export default class WordCountPropertyPlugin extends Plugin {
 			});
 			if (!this.unloaded) this.reportedErrors.delete(file.path);
 		} catch {
-			if (!this.unloaded && !this.reportedErrors.has(file.path)) {
+			if (!this.unloaded && this.app.vault.getAbstractFileByPath(file.path) && !this.reportedErrors.has(file.path)) {
 				this.reportedErrors.add(file.path);
 				new Notice(`Word Count Property could not update ${file.name}. Check the note's frontmatter YAML.`);
 			}

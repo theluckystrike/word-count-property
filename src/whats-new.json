@@ -1,10 +1,10 @@
 {
 	"id": "word-count-property",
 	"name": "Word Count Property",
-	"version": "1.2.12",
+	"version": "1.2.13",
 	"changes": [
-		"Toggling word count tracking on right after typing now writes initial properties immediately instead of waiting for the edit debounce.",
-		"The local reading preview notice now uses singular or plural word counts and shows under-a-minute estimates clearly."
+		"Deleting or moving a tracked note while a background refresh is in flight no longer triggers a false YAML error notice.",
+		"Settings toggles now include explicit ARIA labels, and tracking guards reject non-Markdown files safely."
 	],
 	"tip": "In a Bases table, add wordCount and readingTimeMinutes as columns to sort and sum your chapters.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Word Count Property is one of over 100 small plugins that I make. Thank you for using it with your writing.",
